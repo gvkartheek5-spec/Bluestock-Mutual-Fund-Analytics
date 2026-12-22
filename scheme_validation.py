@@ -4,7 +4,6 @@ import os
 
 print("STARTING AMFI SCHEME CODE VALIDATION")
 
-# Step 1: Locate datasets
 fund_file = glob.glob("data/raw/*fund_master.csv")[0]
 nav_file = glob.glob("data/raw/*nav_history.csv")[0]
 
@@ -12,7 +11,6 @@ nav_file = glob.glob("data/raw/*nav_history.csv")[0]
 fund_master = pd.read_csv(fund_file)
 nav_history = pd.read_csv(nav_file)
 
-# Step 3: Extract AMFI codes
 fund_codes = set(
     fund_master["amfi_code"].dropna().astype(int).astype(str)
 )
@@ -27,7 +25,6 @@ missing_codes = fund_codes.difference(nav_codes)
 
 extra_nav_codes = nav_codes.difference(fund_codes)
 
-# Step 5: Display results
 print("\nVALIDATION RESULTS")
 print("-------------------------")
 
@@ -40,7 +37,6 @@ print("Extra NAV Codes:", len(extra_nav_codes))
 print("\nMissing AMFI Codes:")
 print(sorted(missing_codes))
 
-# Step 6: Save validation results
 os.makedirs("data/processed", exist_ok=True)
 
 validation_df = pd.DataFrame({
@@ -56,7 +52,6 @@ validation_df.to_csv(
     index=False
 )
 
-# Step 7: Save missing codes
 pd.DataFrame({
     "missing_amfi_code": sorted(missing_codes)
 }).to_csv(

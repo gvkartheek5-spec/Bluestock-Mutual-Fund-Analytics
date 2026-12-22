@@ -21,7 +21,6 @@ for file in csv_files:
     print("\n------------------------------")
     print("Dataset Name:", name)
 
-    # Step 5: Dataset inspection
     print("Shape:", df.shape)
 
     print("\nColumn Names:")
